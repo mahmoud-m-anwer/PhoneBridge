@@ -1,0 +1,169 @@
+<UserControl x:Class="NexLink.Windows.Views.MessagesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="{DynamicResource PagePadding}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="330" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== CONVERSATIONS ==================== -->
+        <Border Grid.Column="0" Style="{StaticResource NexCardStyle}" Padding="16">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Messages" Style="{StaticResource NexPageTitleStyle}" FontSize="21" />
+                        <TextBlock Text="SMS threads mirrored live" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource NexIconButtonStyle}" Width="32" Height="32" Margin="0,0,4,0"
+                                Command="{Binding SyncFromPhoneCommand}" ToolTip="Sync messages from phone">
+                            <Path Data="{StaticResource IconRefresh}" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.8" Width="14" Height="14" Stretch="Uniform" />
+                        </Button>
+                        <Button Style="{StaticResource NexPrimaryButtonStyle}" MinHeight="32" Padding="11,5"
+                                Command="{Binding StartNewConversationCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconPlus}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="2.2" Width="11" Height="11" Stretch="Uniform" />
+                                <TextBlock Margin="5,0,0,0" Text="New" FontSize="11.5" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <TextBox Style="{StaticResource NexTextBoxStyle}" Padding="34,8,12,8" Text="{Binding ThreadSearchQuery, UpdateSourceTrigger=PropertyChanged}" Tag="Search conversations..." />
+                    <Path Data="{StaticResource IconSearch}" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.8" Width="13" Height="13"
+                          Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False" />
+                </Grid>
+
+                <ListBox ItemsSource="{Binding Conversations}" SelectedItem="{Binding SelectedConversation}"
+                         Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="9,8" CornerRadius="8">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="36" Height="36" CornerRadius="18" Background="{DynamicResource AccentSubtleBrush}" Margin="0,0,10,0">
+                                        <Path Data="{StaticResource IconUser}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7"
+                                              Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <Border DockPanel.Dock="Right" Padding="6,2" CornerRadius="9" Background="{DynamicResource AccentPrimaryBrush}"
+                                            VerticalAlignment="Top" Margin="6,2,0,0"
+                                            Visibility="{Binding UnreadCount, Converter={StaticResource NotNullToVis}}">
+                                        <TextBlock Text="{Binding UnreadCount}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentForegroundBrush}" />
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding ContactName}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Margin="0,2,0,0" Text="{Binding Snippet}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ==================== ACTIVE THREAD ==================== -->
+        <Border Grid.Column="2" Style="{StaticResource NexCardStyle}" Padding="18">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Thread header -->
+                <Border Grid.Row="0" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,13" Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource AccentGradientBrush}" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconMessages}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="1.9"
+                                  Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center"
+                                    Visibility="{Binding IsCreatingNewThread, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                            <TextBlock Text="{Binding SelectedConversation.ContactName, FallbackValue='Select or start an SMS conversation'}"
+                                       FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding SelectedConversation.Address}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                        <DockPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center"
+                                   Visibility="{Binding IsCreatingNewThread, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="To:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,10,0" />
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Text="{Binding NewRecipientAddress, UpdateSourceTrigger=PropertyChanged}" Tag="Phone number" />
+                        </DockPanel>
+                        <Border Grid.Column="2" Style="{StaticResource NexChipStyle}" Padding="9,4" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                                <TextBlock Margin="6,0,0,0" Text="SMS RELAY" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Bubbles -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding ActiveMessages}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,9" MaxWidth="520" Padding="13,9"
+                                        CornerRadius="{DynamicResource CardCornerRadius}"
+                                        BorderThickness="1">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="HorizontalAlignment" Value="Left" />
+                                            <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}" />
+                                            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOutgoing}" Value="True">
+                                                    <Setter Property="HorizontalAlignment" Value="Right" />
+                                                    <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Body}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding DeliveryStatus}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,7,0" />
+                                            <TextBlock Text="{Binding TimestampUtc}" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Composer -->
+                <Border Grid.Row="2" Margin="0,14,0,0" Style="{StaticResource NexSubtleCardStyle}" Padding="8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Style="{StaticResource NexTextBoxStyle}" Background="Transparent" BorderThickness="0"
+                                 Text="{Binding ComposerBody, UpdateSourceTrigger=PropertyChanged}" KeyDown="Composer_KeyDown"
+                                 Tag="Write a message... (Enter to send)" />
+                        <Button Grid.Column="1" Style="{StaticResource NexPrimaryButtonStyle}" MinHeight="36" Padding="16,7" Margin="8,0,0,0"
+                                Command="{Binding SendSmsCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconSend}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="1.9" Width="13" Height="13" Stretch="Uniform" />
+                                <TextBlock Margin="7,0,0,0" Text="Send SMS" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

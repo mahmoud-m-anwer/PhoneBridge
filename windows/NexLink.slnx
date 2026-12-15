@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NexLink.Core/NexLink.Core.csproj" />
+    <Project Path="src/NexLink.Data/NexLink.Data.csproj" />
+    <Project Path="src/NexLink.Transport/NexLink.Transport.csproj" />
+    <Project Path="src/NexLink.Windows/NexLink.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NexLink.Tests/NexLink.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,223 @@
+<UserControl x:Class="NexLink.Windows.Views.MirroringView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="{DynamicResource PagePadding}">
+
+            <!-- ==================== HEADER ==================== -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Screen Mirroring" Style="{StaticResource NexPageTitleStyle}" />
+                    <TextBlock Text="Low-latency hardware H.264 streaming with mouse and keyboard control, recording and wireless ADB pairing." Style="{StaticResource NexPageSubtitleStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource NexSecondaryButtonStyle}" Margin="0,0,8,0" Command="{Binding ProbeAdbDevicesCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconWireless}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7" Width="13" Height="13" Stretch="Uniform" />
+                            <TextBlock Margin="6,0,0,0" Text="Probe ADB" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding BrowseScrcpyToolsFolderCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconFolder}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7" Width="13" Height="13" Stretch="Uniform" />
+                            <TextBlock Margin="6,0,0,0" Text="scrcpy Folder" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- ==================== HERO ENGINE DECK ==================== -->
+            <Border Style="{StaticResource NexHeroCardStyle}" Margin="0,0,0,16" Padding="0" ClipToBounds="True">
+                <Grid>
+                    <Border Background="{DynamicResource HeroGradientBrush}" IsHitTestVisible="False" />
+                    <Ellipse Width="520" Height="520" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-180,0"
+                             Fill="{DynamicResource AmbientGlowSecondaryBrush}" IsHitTestVisible="False" />
+                    <Grid Margin="26,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource NexAccentChipStyle}" Padding="10,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentPrimaryBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Margin="6,0,0,0" Text="MIRRORING ENGINE" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource NexChipStyle}" Margin="8,0,0,0" Padding="10,4">
+                                    <TextBlock Text="{Binding MirrorStatus.StatusMessage}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </Border>
+                            </StackPanel>
+
+                            <TextBlock Margin="0,12,0,4" Text="Your phone, on the big screen." FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding MirrorStatus.DiagnosticMessage}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" MaxWidth="640" HorizontalAlignment="Left" />
+                            <TextBlock Margin="0,8,0,0" Text="{Binding MirrorActionFeedback}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}"
+                                       Visibility="{Binding MirrorActionFeedback, Converter={StaticResource NotNullToVis}}" />
+
+                            <WrapPanel Margin="0,16,0,0">
+                                <Button Style="{StaticResource NexPrimaryButtonStyle}" Margin="0,0,9,8" Command="{Binding StartMirroringSessionCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconPlay}" Fill="{DynamicResource AccentForegroundBrush}" Width="13" Height="13" Stretch="Uniform" />
+                                        <TextBlock Margin="7,0,0,0" Text="Start Real-Time Mirroring" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource NexSecondaryButtonStyle}" Margin="0,0,9,8" Command="{Binding StartMirroringWithRecordingCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="10" Height="10" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Margin="7,0,0,0" Text="Mirror + Record MP4" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource NexSecondaryButtonStyle}" Margin="0,0,9,8" Command="{Binding CapturePhoneScreenshotCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconCamera}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7" Width="13" Height="13" Stretch="Uniform" />
+                                        <TextBlock Margin="7,0,0,0" Text="Capture Screenshot" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource NexDangerButtonStyle}" Margin="0,0,0,8" Command="{Binding StopMirroringSessionCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconPower}" Stroke="{DynamicResource DangerBrush}" StrokeThickness="1.8" Width="13" Height="13" Stretch="Uniform" />
+                                        <TextBlock Margin="7,0,0,0" Text="Stop Session" />
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <!-- Live quality tiles -->
+                        <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center" Width="230">
+                            <Border Style="{StaticResource NexSubtleCardStyle}" Padding="13,10" Margin="0,0,0,8" Background="{DynamicResource GlassBrush}">
+                                <StackPanel>
+                                    <TextBlock Text="BITRATE" Style="{StaticResource NexMicroLabelStyle}" />
+                                    <DockPanel Margin="0,4,0,0" LastChildFill="False">
+                                        <TextBlock Text="{Binding MirrorBitrateMbps, StringFormat={}{0} Mbps}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <Path DockPanel.Dock="Right" Data="{StaticResource IconBoltSmall}" Fill="{DynamicResource AccentPrimaryBrush}" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource NexSubtleCardStyle}" Padding="13,10" Margin="0,0,0,8" Background="{DynamicResource GlassBrush}">
+                                <StackPanel>
+                                    <TextBlock Text="RESOLUTION" Style="{StaticResource NexMicroLabelStyle}" />
+                                    <TextBlock Margin="0,4,0,0" Text="{Binding MirrorResolution, StringFormat={}{0} px}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource NexSubtleCardStyle}" Padding="13,10" Background="{DynamicResource GlassBrush}">
+                                <StackPanel>
+                                    <TextBlock Text="FRAME RATE" Style="{StaticResource NexMicroLabelStyle}" />
+                                    <TextBlock Margin="0,4,0,0" Text="{Binding MirrorMaxFps, StringFormat={}{0} FPS}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <UniformGrid Columns="2">
+                <!-- ==================== STREAM QUALITY ==================== -->
+                <Border Style="{StaticResource NexCardStyle}" Margin="0,0,8,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <Border Style="{StaticResource NexIconTileStyle}" Width="36" Height="36">
+                                <Path Data="{StaticResource IconMonitor}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                                      Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Stream &amp; Quality" Style="{StaticResource NexSectionTitleStyle}" />
+                                <TextBlock Text="Tune latency against fidelity" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Text="MAX RESOLUTION (LONG EDGE PX)" Style="{StaticResource NexMicroLabelStyle}" Margin="0,0,0,5" />
+                        <ComboBox ItemsSource="{Binding ResolutionPresets}" SelectedItem="{Binding MirrorResolution}" Height="{DynamicResource ControlHeight}" Margin="0,0,0,13" VerticalContentAlignment="Center" />
+
+                        <DockPanel Margin="0,0,0,5" LastChildFill="False">
+                            <TextBlock Text="VIDEO BITRATE" Style="{StaticResource NexMicroLabelStyle}" VerticalAlignment="Center" />
+                            <Border DockPanel.Dock="Right" Style="{StaticResource NexChipStyle}" Padding="8,2">
+                                <TextBlock Text="{Binding MirrorBitrateMbps, StringFormat={}{0} Mbps}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            </Border>
+                        </DockPanel>
+                        <Slider Minimum="2" Maximum="32" Value="{Binding MirrorBitrateMbps}" TickFrequency="2" IsSnapToTickEnabled="True" Margin="0,0,0,13" />
+
+                        <TextBlock Text="TARGET FRAME RATE" Style="{StaticResource NexMicroLabelStyle}" Margin="0,0,0,5" />
+                        <ComboBox ItemsSource="{Binding FpsPresets}" SelectedItem="{Binding MirrorMaxFps}" Height="{DynamicResource ControlHeight}" Margin="0,0,0,14" VerticalContentAlignment="Center" />
+
+                        <Border Style="{StaticResource NexSubtleCardStyle}" Padding="13,10">
+                            <StackPanel>
+                                <CheckBox Content="Launch in full-screen mode" IsChecked="{Binding MirrorFullscreen}" Margin="0,0,0,8" />
+                                <CheckBox Content="Keep phone awake while plugged in" IsChecked="{Binding MirrorStayAwake}" Margin="0,0,0,8" />
+                                <CheckBox Content="Turn physical phone screen off during mirror" IsChecked="{Binding MirrorTurnPhoneScreenOff}" Margin="0,0,0,8" />
+                                <CheckBox Content="Forward phone audio (Android 11+)" IsChecked="{Binding MirrorEnableAudio}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== WIRELESS ADB ==================== -->
+                <Border Style="{StaticResource NexCardStyle}" Margin="8,0,0,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <Border Style="{StaticResource NexIconTileStyle}" Width="36" Height="36">
+                                <Path Data="{StaticResource IconWireless}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                                      Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Wireless Debugging" Style="{StaticResource NexSectionTitleStyle}" />
+                                <TextBlock Text="Android 11+ pair-by-code flow" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource NexSubtleCardStyle}" Padding="12" Margin="0,0,0,14">
+                            <TextBlock FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                                       Text="On your phone open Settings → Developer Options → Wireless Debugging → 'Pair device with pairing code'." />
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <Border Width="20" Height="20" CornerRadius="6" Background="{DynamicResource AccentSubtleBrush}">
+                                <TextBlock Text="1" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Margin="8,0,0,0" Text="Pair with IP:Port &amp; 6-digit code" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="104" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding WirelessPairEndpoint}" Tag="192.168.1.20:37123" />
+                            <TextBox Grid.Column="1" Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding WirelessPairSixDigitCode}" Tag="000000" />
+                            <Button Grid.Column="2" Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding PairWirelessDebuggingCommand}" Content="Pair" />
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <Border Width="20" Height="20" CornerRadius="6" Background="{DynamicResource AccentSubtleBrush}">
+                                <TextBlock Text="2" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Margin="8,0,0,0" Text="Connect over the wireless ADB port" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding WirelessConnectEndpoint}" Tag="192.168.1.20:5555" />
+                            <Button Grid.Column="1" Style="{StaticResource NexPrimaryButtonStyle}" Command="{Binding ConnectWirelessDebuggingCommand}" Content="Connect ADB" />
+                        </Grid>
+
+                        <Border Style="{StaticResource NexSubtleCardStyle}" Padding="12" Background="{DynamicResource WarningSubtleBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconAlert}" Stroke="{DynamicResource WarningBrush}" StrokeThickness="1.7" Width="16" Height="16"
+                                      Stretch="Uniform" VerticalAlignment="Top" Margin="0,1,9,0" />
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"
+                                           Text="Screen mirroring never bypasses Android security. Approve the RSA USB/Wireless Debugging prompt on your unlocked phone. On Xiaomi/HyperOS also enable 'USB debugging (Security settings)' for mouse and keyboard input." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

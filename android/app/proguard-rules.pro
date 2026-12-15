@@ -1,0 +1,2 @@
+-keep class com.nexlink.companion.** { *; }
+-dontwarn org.bouncycastle.**

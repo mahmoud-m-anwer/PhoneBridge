@@ -1,0 +1,132 @@
+<UserControl x:Class="NexLink.Windows.Views.MediaControlView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="{DynamicResource PagePadding}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="760" HorizontalAlignment="Center" Width="720" VerticalAlignment="Center">
+
+                <!-- ==================== NOW PLAYING ==================== -->
+                <Border Style="{StaticResource NexHeroCardStyle}" Margin="0,0,0,16" Padding="0" ClipToBounds="True">
+                    <Grid>
+                        <Border Background="{DynamicResource HeroGradientBrush}" IsHitTestVisible="False" />
+                        <Ellipse Width="460" Height="460" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-160,0"
+                                 Fill="{DynamicResource AmbientGlowSecondaryBrush}" IsHitTestVisible="False" />
+                        <Grid Margin="30,26">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Album art / vinyl -->
+                            <Border Width="190" Height="190" CornerRadius="22" Background="{DynamicResource AccentGradientBrush}"
+                                    Effect="{DynamicResource GlowShadow}" ClipToBounds="True">
+                                <Grid>
+                                    <Ellipse Width="150" Height="150" Stroke="#33FFFFFF" StrokeThickness="1" />
+                                    <Ellipse Width="112" Height="112" Stroke="#26FFFFFF" StrokeThickness="1" />
+                                    <Ellipse Width="74" Height="74" Stroke="#1AFFFFFF" StrokeThickness="1" />
+                                    <Border Width="54" Height="54" CornerRadius="27" Background="#D9101724" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            BorderBrush="#40FFFFFF" BorderThickness="1">
+                                        <Path Data="{StaticResource IconMusic}" Stroke="#FFFFFF" StrokeThickness="1.8" Width="24" Height="24"
+                                              Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource NexAccentChipStyle}" Padding="9,3">
+                                        <TextBlock Text="{Binding MediaSession.AppName, FallbackValue='SMARTPHONE MEDIA'}" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                                    </Border>
+                                    <Border Style="{StaticResource NexChipStyle}" Margin="7,0,0,0" Padding="9,3">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="5" Height="5" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Margin="5,0,0,0" Text="PLAYING FROM PHONE" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <TextBlock Margin="0,10,0,4" Text="{Binding MediaSession.Title, FallbackValue='Nothing playing right now'}"
+                                           FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding MediaSession.Artist, FallbackValue='Start playback on Spotify, YouTube Music, or any Android media app'}"
+                                           FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+
+                                <!-- Transport -->
+                                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                    <Button Style="{StaticResource NexSecondaryButtonStyle}" Width="48" Height="48" Padding="0" Margin="0,0,10,0"
+                                            Command="{Binding SendMediaCommandCommand}" CommandParameter="previous" ToolTip="Previous track">
+                                        <Path Data="{StaticResource IconPrev}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" Width="17" Height="17" Stretch="Uniform" />
+                                    </Button>
+                                    <Button Style="{StaticResource NexPrimaryButtonStyle}" Width="64" Height="52" Padding="0" Margin="0,0,10,0"
+                                            Command="{Binding SendMediaCommandCommand}" CommandParameter="play_pause" ToolTip="Play / pause">
+                                        <Path Data="{StaticResource IconPlay}" Fill="{DynamicResource PrimaryButtonForegroundBrush}" Width="20" Height="20" Stretch="Uniform" />
+                                    </Button>
+                                    <Button Style="{StaticResource NexSecondaryButtonStyle}" Width="48" Height="48" Padding="0"
+                                            Command="{Binding SendMediaCommandCommand}" CommandParameter="next" ToolTip="Next track">
+                                        <Path Data="{StaticResource IconNext}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="2" Width="17" Height="17" Stretch="Uniform" />
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- ==================== VOLUME + A2DP ==================== -->
+                <UniformGrid Columns="2">
+                    <Border Style="{StaticResource NexCardStyle}" Margin="0,0,8,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Style="{StaticResource NexIconTileStyle}" Width="34" Height="34">
+                                    <Path Data="{StaticResource IconMusic}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                                          Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Phone Volume" Style="{StaticResource NexSectionTitleStyle}" />
+                                    <TextBlock Text="Media stream level" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <DockPanel Margin="0,0,0,4" LastChildFill="False">
+                                <TextBlock Text="LEVEL" Style="{StaticResource NexMicroLabelStyle}" VerticalAlignment="Center" />
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding PhoneMediaVolume, StringFormat={}{0}%}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            </DockPanel>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding PhoneMediaVolume}" Margin="0,0,0,12" />
+                            <Button Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding ApplyPhoneVolumeCommand}" HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="2.2" Width="12" Height="12" Stretch="Uniform" />
+                                    <TextBlock Margin="7,0,0,0" Text="Apply Volume" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource NexCardStyle}" Margin="8,0,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Style="{StaticResource NexIconTileStyle}" Width="34" Height="34">
+                                    <Path Data="{StaticResource IconBluetooth}" Stroke="{DynamicResource AccentSecondaryBrush}" StrokeThickness="1.8"
+                                          Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="PC Speaker Sink" Style="{StaticResource NexSectionTitleStyle}" />
+                                    <TextBlock Text="Bluetooth A2DP" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="BT PHONE" Style="{StaticResource NexMicroLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <ComboBox ItemsSource="{Binding AvailableBtSourceNames}" SelectedItem="{Binding SelectedBtSourceName}" />
+                            </DockPanel>
+                            <TextBlock Text="{Binding PcSpeakerSinkStatus}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" MinHeight="34" />
+                            <Button Style="{StaticResource NexPrimaryButtonStyle}" Command="{Binding TogglePcSpeakerSinkCommand}" HorizontalAlignment="Stretch" Margin="0,8,0,0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource IconBluetooth}" Stroke="{DynamicResource PrimaryButtonForegroundBrush}" StrokeThickness="1.9" Width="13" Height="13" Stretch="Uniform" />
+                                    <TextBlock Margin="7,0,0,0" Text="Connect Phone Audio to PC" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

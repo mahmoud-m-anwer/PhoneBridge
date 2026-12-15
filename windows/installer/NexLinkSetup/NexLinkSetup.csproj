@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>PhoneBridgeSetup-1.0.0-win-x64</AssemblyName>
+    <Product>PhoneBridge Setup</Product>
+    <Company>PhoneBridge</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>..\..\src\NexLink.Windows\Assets\PhoneBridge.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\..\src\NexLink.Windows\Assets\PhoneBridge.ico" Link="Assets\PhoneBridge.ico" />
+    <Resource Include="..\..\src\NexLink.Windows\Assets\PhoneBridge.png" Link="Assets\PhoneBridge.png" />
+    <EmbeddedResource Include="payload.zip" LogicalName="PhoneBridge.Payload.zip" Condition="Exists('payload.zip')" />
+  </ItemGroup>
+</Project>

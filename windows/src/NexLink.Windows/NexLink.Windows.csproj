@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>PhoneBridge</AssemblyName>
+    <Product>PhoneBridge</Product>
+    <Company>PhoneBridge</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\PhoneBridge.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\PhoneBridge.ico" />
+    <Resource Include="Assets\PhoneBridge.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NexLink.Core\NexLink.Core.csproj" />
+    <ProjectReference Include="..\NexLink.Data\NexLink.Data.csproj" />
+    <ProjectReference Include="..\NexLink.Transport\NexLink.Transport.csproj" />
+  </ItemGroup>
+</Project>

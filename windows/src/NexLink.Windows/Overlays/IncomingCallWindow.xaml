@@ -1,0 +1,76 @@
+<Window x:Class="NexLink.Windows.Overlays.IncomingCallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PhoneBridge Live Call" Width="400" SizeToContent="Height"
+        Icon="pack://application:,,,/Assets/PhoneBridge.ico"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="True" WindowStartupLocation="Manual"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <Border x:Name="RootCallCard" Margin="12" Background="{DynamicResource SurfaceElevatedBrush}"
+            BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="1.3"
+            CornerRadius="{DynamicResource CardCornerRadius}" ClipToBounds="True">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" ShadowDepth="8" Opacity="0.65" Color="Black" />
+        </Border.Effect>
+        <Grid>
+            <Border Background="{DynamicResource HeroGradientBrush}" IsHitTestVisible="False" />
+            <Border Height="2.5" VerticalAlignment="Top" Background="{DynamicResource RgbLaserBrush}" />
+
+            <!-- Subtle hide button (hides overlay without ending call) -->
+            <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0" Width="28" Height="28"
+                    Style="{StaticResource NexIconButtonStyle}" Click="MinimizeOverlay_Click" ToolTip="Hide popup (keep call active)">
+                <Path Data="M4,12 H20" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="2" Width="11" Height="11" Stretch="Uniform" />
+            </Button>
+
+            <StackPanel Margin="20,18,20,20">
+                <DockPanel Margin="0,4,24,14">
+                    <Border x:Name="CallerAvatarBadge" Width="50" Height="50" CornerRadius="25" Background="{DynamicResource AccentGradientBrush}"
+                            Effect="{DynamicResource GlowShadow}" DockPanel.Dock="Left">
+                        <Path Data="{StaticResource IconCalls}" Stroke="#FFFFFF" StrokeThickness="2"
+                              Width="22" Height="22" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatePulseDot" Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="CallStateLabel" Margin="6,0,8,0" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource SuccessBrush}" Text="INCOMING CALL — RINGING..." />
+                            <Border x:Name="CallTimerBadge" Style="{StaticResource NexChipStyle}" Padding="7,2">
+                                <TextBlock x:Name="CallTimerText" Text="00:00" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="CallerNameText" Margin="0,4,0,1" FontSize="20" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="CallerNumberText" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Quick In-Call Audio Controls (Speakerphone & Mute) -->
+                <UniformGrid x:Name="InCallToolsRow" Columns="2" Margin="0,0,0,10">
+                    <Button x:Name="SpeakerBtn" Style="{StaticResource NexSecondaryButtonStyle}" Height="36" Margin="0,0,5,0" Click="SpeakerBtn_Click" Content="Phone Speaker: OFF" />
+                    <Button x:Name="MuteBtn" Style="{StaticResource NexSecondaryButtonStyle}" Height="36" Margin="5,0,0,0" Click="MuteBtn_Click" Content="Mute Mic: OFF" />
+                </UniformGrid>
+
+                <!-- Primary Answer & End/Hang-Up Actions -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="AnswerCol" Width="*" />
+                        <ColumnDefinition x:Name="SpacerCol" Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="AnswerBtn" Grid.Column="0" Style="{StaticResource NexPrimaryButtonStyle}" Height="44" Click="AnswerBtn_Click">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource PrimaryButtonForegroundBrush}" StrokeThickness="2" Width="14" Height="14" Stretch="Uniform" />
+                            <TextBlock Margin="7,0,0,0" Text="Answer Call" FontWeight="Bold" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="DeclineBtn" Grid.Column="2" Style="{StaticResource NexDangerButtonStyle}" Height="44" Click="DeclineBtn_Click">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Path Data="{StaticResource IconClose}" Stroke="{DynamicResource DangerBrush}" StrokeThickness="2" Width="13" Height="13" Stretch="Uniform" />
+                            <TextBlock x:Name="DeclineBtnLabel" Margin="7,0,0,0" Text="End Call" FontWeight="Bold" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

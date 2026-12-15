@@ -1,0 +1,285 @@
+<UserControl x:Class="NexLink.Windows.Views.CallsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="DialKeyStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="52" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="KeyBd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource DialKeyCornerRadius}" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="KeyBd" Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+                                <Setter TargetName="KeyBd" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource AccentPrimaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="KeyBd" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="{DynamicResource PagePadding}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== DIALER ==================== -->
+        <Border Grid.Column="0" Style="{StaticResource NexCardStyle}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                    <DockPanel>
+                        <Border Style="{StaticResource NexIconTileStyle}" Width="36" Height="36">
+                            <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                                  Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Phone Dialer" Style="{StaticResource NexSectionTitleStyle}" />
+                            <TextBlock Text="Calls route through your phone's SIM" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
+                    <Border Background="{DynamicResource SurfaceSecondaryBrush}" BorderBrush="{DynamicResource BorderStrongBrush}"
+                            BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}" Height="58" />
+                    <TextBox Style="{StaticResource NexTextBoxStyle}" Background="Transparent" BorderThickness="0"
+                             FontSize="22" FontWeight="SemiBold" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                             Text="{Binding DialNumber, UpdateSourceTrigger=PropertyChanged}" Tag="Enter number" />
+                    <Button HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0" Width="34" Height="34"
+                            Style="{StaticResource NexIconButtonStyle}" Command="{Binding BackspaceDialCommand}" ToolTip="Delete last digit">
+                        <Path Data="M20,6 H9 L2,12 L20,18 Z M16,9 L11,15 M11,9 L16,15" Stroke="{DynamicResource TextSecondaryBrush}"
+                              StrokeThickness="1.7" Width="16" Height="16" Stretch="Uniform" />
+                    </Button>
+                </Grid>
+
+                <UniformGrid DockPanel.Dock="Top" Columns="3" Rows="4" Margin="0,0,0,14">
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="1" Content="1" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="2" Content="2" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="3" Content="3" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="4" Content="4" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="5" Content="5" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="6" Content="6" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="7" Content="7" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="8" Content="8" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="9" Content="9" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="+" Content="+" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="0" Content="0" />
+                    <Button Style="{StaticResource DialKeyStyle}" Command="{Binding AppendDialDigitCommand}" CommandParameter="#" Content="#" />
+                </UniformGrid>
+
+                <Button DockPanel.Dock="Bottom" Style="{StaticResource NexPrimaryButtonStyle}" Height="50" Command="{Binding PlaceOutgoingCallCommand}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource PrimaryButtonForegroundBrush}" StrokeThickness="2" Width="16" Height="16" Stretch="Uniform" />
+                        <TextBlock Margin="9,0,0,0" Text="Place Cellular Call" FontSize="13.5" />
+                    </StackPanel>
+                </Button>
+
+                <Button DockPanel.Dock="Bottom" Style="{StaticResource NexSecondaryButtonStyle}" Height="38" Margin="0,0,0,8"
+                        Command="{Binding TogglePhoneSpeakerphoneCommand}" Content="Toggle Phone Speakerphone" />
+
+                <Border VerticalAlignment="Center" Style="{StaticResource NexSubtleCardStyle}" Padding="12">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconShieldCheck}" Stroke="{DynamicResource SuccessBrush}" StrokeThickness="1.7" Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Margin="7,0,0,0" Text="ENCRYPTED CALL RELAY" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" />
+                        </StackPanel>
+                        <TextBlock Margin="0,5,0,0" Text="Audio is bridged locally over Mutual TLS. No call data leaves your network."
+                                   FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- ==================== CALL DESK ==================== -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Active call deck -->
+            <Border Grid.Row="0" Style="{StaticResource NexHeroCardStyle}" Margin="0,0,0,14" Padding="0" ClipToBounds="True"
+                    Visibility="{Binding ActiveCall, Converter={StaticResource NotNullToVis}}">
+                <Grid>
+                    <Border Background="{DynamicResource HeroGradientBrush}" IsHitTestVisible="False" />
+                    <Ellipse Width="280" Height="280" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-90,0"
+                             Fill="{DynamicResource AmbientGlowSecondaryBrush}" IsHitTestVisible="False" />
+                    <Grid Margin="22,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="54" Height="54" CornerRadius="27" Background="{DynamicResource AccentGradientBrush}"
+                                Effect="{DynamicResource GlowShadow}" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="2"
+                                  Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="14,0,14,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                                <TextBlock Margin="7,0,0,0" Text="LIVE CELLULAR SESSION" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" />
+                            </StackPanel>
+                            <TextBlock Margin="0,4,0,1" Text="{Binding ActiveCall.ContactName}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding ActiveCall.PhoneNumber}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource NexPrimaryButtonStyle}" Margin="0,0,8,0" Command="{Binding AnswerIncomingCallCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="2" Width="13" Height="13" Stretch="Uniform" />
+                                    <TextBlock Margin="6,0,0,0" Text="Answer" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource NexDangerButtonStyle}" Command="{Binding RejectOrEndCallCommand}" Content="End / Decline" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- HFP audio routing -->
+            <Border Grid.Row="1" Style="{StaticResource NexCardStyle}" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource NexIconTileStyle}" Width="38" Height="38" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconBluetooth}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                              Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0,14,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding AudioTierTitle}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        <TextBlock Margin="0,3,0,9" Text="{Binding AudioDiagnostic}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="PC AUDIO OUTPUT" Style="{StaticResource NexMicroLabelStyle}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <ComboBox Width="250" ItemsSource="{Binding AudioEndpoints}" SelectedItem="{Binding SelectedAudioEndpoint}"
+                                      AutomationProperties.Name="Call audio endpoint" TextSearch.TextPath="Name">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding ActivateBluetoothAudioBridgeCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconBluetooth}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8" Width="13" Height="13" Stretch="Uniform" />
+                            <TextBlock Margin="6,0,0,0" Text="Connect BT Audio" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Contacts + history -->
+            <UniformGrid Grid.Row="2" Columns="2">
+                <Border Style="{StaticResource NexCardStyle}" Margin="0,0,8,0">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource NexSecondaryButtonStyle}" Padding="10,4" MinHeight="28"
+                                    Command="{Binding SyncContactsAndCallsCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconRefresh}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8" Width="11" Height="11" Stretch="Uniform" />
+                                    <TextBlock Margin="5,0,0,0" Text="Sync" FontSize="11" />
+                                </StackPanel>
+                            </Button>
+                            <StackPanel>
+                                <TextBlock Text="Quick Call Contacts" Style="{StaticResource NexSectionTitleStyle}" />
+                                <TextBlock Text="Tap 'Access' on phone to grant Contacts permission, then click Sync" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Padding="34,8,12,8" Text="{Binding ContactFilter, UpdateSourceTrigger=PropertyChanged}" Tag="Filter contacts..." />
+                            <Path Data="{StaticResource IconSearch}" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.8" Width="13" Height="13"
+                                  Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False" />
+                        </Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding QuickContacts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource NexSubtleCardStyle}" Margin="0,0,0,7" Padding="10">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource NexSecondaryButtonStyle}" Padding="10,4" MinHeight="28"
+                                                        Command="{Binding DataContext.PlaceOutgoingCallCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding PhoneNumbers[0]}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8" Width="12" Height="12" Stretch="Uniform" />
+                                                        <TextBlock Margin="5,0,0,0" Text="Call" FontSize="11.5" />
+                                                    </StackPanel>
+                                                </Button>
+                                                <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource AccentSubtleBrush}" Margin="0,0,10,0">
+                                                    <Path Data="{StaticResource IconUser}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7"
+                                                          Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding PhoneNumbers[0]}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource NexCardStyle}" Margin="8,0,0,0">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <TextBlock Text="Call History" Style="{StaticResource NexSectionTitleStyle}" />
+                            <TextBlock Text="Recent activity on your SIM" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding CallHistory}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource NexSubtleCardStyle}" Margin="0,0,0,7" Padding="10">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource NexSecondaryButtonStyle}" Padding="10,4" MinHeight="28"
+                                                        Command="{Binding DataContext.PlaceOutgoingCallCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding PhoneNumber}" Content="Redial" />
+                                                <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource SurfaceHoverBrush}" Margin="0,0,10,0">
+                                                    <Path Data="{StaticResource IconCalls}" Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.7"
+                                                          Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding ContactName}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding PhoneNumber}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                        <TextBlock Margin="6,0,0,0" Text="{Binding Direction}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </UniformGrid>
+        </Grid>
+    </Grid>
+</UserControl>

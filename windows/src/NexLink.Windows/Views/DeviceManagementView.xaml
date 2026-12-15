@@ -1,0 +1,290 @@
+<UserControl x:Class="NexLink.Windows.Views.DeviceManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="{DynamicResource PagePadding}">
+
+            <!-- ==================== HEADER ==================== -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Device Pairing &amp; Automation" Style="{StaticResource NexPageTitleStyle}" />
+                    <TextBlock Text="Cryptographic QR and SAS pairing, multi-device trust, remote actions and user-approved automation." Style="{StaticResource NexPageSubtitleStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Margin="0,0,8,0" Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding AllowWindowsFirewallCommand}" ToolTip="Open ports 45990-45992 in Windows Firewall for Public Wi-Fi">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconShield}" Stroke="{DynamicResource SuccessBrush}" StrokeThickness="1.8" Width="13" Height="13" Stretch="Uniform" />
+                            <TextBlock Margin="6,0,0,0" Text="Allow in Firewall" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NexPrimaryButtonStyle}" Command="{Binding RescanNetworkCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconRefresh}" Stroke="{DynamicResource PrimaryButtonForegroundBrush}" StrokeThickness="1.8" Width="13" Height="13" Stretch="Uniform" />
+                            <TextBlock Margin="6,0,0,0" Text="Scan Network &amp; BT" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- ==================== PAIRING ROW ==================== -->
+            <UniformGrid Columns="2" Margin="0,0,0,16">
+                <Border Style="{StaticResource NexHeroCardStyle}" Margin="0,0,8,0" Padding="0" ClipToBounds="True">
+                    <Grid>
+                        <Border Background="{DynamicResource HeroGradientBrush}" IsHitTestVisible="False" />
+                        <Grid Margin="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="166" Height="166" Padding="8" CornerRadius="14" Background="White" Margin="0,0,16,0"
+                                    Effect="{DynamicResource CardShadow}">
+                                <Image Source="{Binding QrCodePngBytes, Converter={StaticResource Base64ToImg}}" Stretch="Uniform" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource NexAccentChipStyle}" Padding="8,3">
+                                        <TextBlock Text="INSTANT PAIRING" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Margin="0,8,0,4" Text="Scan to link" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Margin="0,0,0,10" Text="Open PhoneBridge on Android and tap 'Scan PhoneBridge QR Code'."
+                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                <Border Style="{StaticResource NexSubtleCardStyle}" Padding="10,6" Margin="0,0,0,8">
+                                    <DockPanel>
+                                        <TextBlock Text="SINGLE-USE PIN" Style="{StaticResource NexMicroLabelStyle}" VerticalAlignment="Center" />
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding ManualSixDigitPin}" FontSize="17" FontWeight="Bold" FontFamily="Consolas"
+                                                   Foreground="{DynamicResource AccentPrimaryBrush}" />
+                                    </DockPanel>
+                                </Border>
+                                <TextBlock Text="{Binding LocalEndpointsSummary}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                <Button Style="{StaticResource NexSecondaryButtonStyle}" HorizontalAlignment="Left" Command="{Binding RefreshPairingCredentialsCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconRefresh}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8" Width="12" Height="12" Stretch="Uniform" />
+                                        <TextBlock Margin="6,0,0,0" Text="Rotate QR &amp; PIN" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource NexCardStyle}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource NexIconTileStyle}" Width="34" Height="34">
+                                <Path Data="{StaticResource IconWifi}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                                      Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="LAN, Manual IP &amp; USB" Style="{StaticResource NexSectionTitleStyle}" />
+                                <TextBlock Text="Connect without the QR flow" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource NexSubtleCardStyle}" Padding="10" Margin="0,0,0,10">
+                            <TextBlock Text="{Binding PairingStatusText}" FontSize="11.5" Foreground="{DynamicResource AccentPrimaryBrush}" TextWrapping="Wrap" />
+                        </Border>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding ManualTargetIpPort, UpdateSourceTrigger=PropertyChanged}" Tag="192.168.1.3:45991" />
+                            <Button Grid.Column="1" Style="{StaticResource NexPrimaryButtonStyle}" Margin="0,0,6,0" Command="{Binding ConnectManualEndpointCommand}" Content="Connect IP" />
+                            <Button Grid.Column="2" Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding ConnectUsbAdbTunnelCommand}" Content="USB Tunnel" />
+                        </Grid>
+
+                        <TextBlock Text="DISCOVERED ANDROID DEVICES ON LOCAL WI-FI" Style="{StaticResource NexMicroLabelStyle}" Margin="0,0,0,6" />
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="180">
+                            <ItemsControl ItemsSource="{Binding DiscoveredPhones}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource NexSubtleCardStyle}" Margin="0,0,0,6" Padding="10,8">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource NexPrimaryButtonStyle}" Padding="10,4" MinHeight="28"
+                                                        Command="{Binding DataContext.ConnectDiscoveredPhoneCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" Content="Pair / Connect" />
+                                                <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource AccentSubtleBrush}" Margin="0,0,9,0">
+                                                    <Path Data="{StaticResource IconDevices}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7"
+                                                          Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding DeviceName}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                                    <TextBlock Text="{Binding Endpoint}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- ==================== TRUST + REMOTE ==================== -->
+            <UniformGrid Columns="2" Margin="0,0,0,16">
+                <Border Style="{StaticResource NexCardStyle}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Style="{StaticResource NexIconTileStyle}" Width="34" Height="34">
+                                <Path Data="{StaticResource IconShieldCheck}" Stroke="{DynamicResource SuccessBrush}" StrokeThickness="1.8"
+                                      Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Trusted Smartphones" Style="{StaticResource NexSectionTitleStyle}" />
+                                <TextBlock Text="Mutual TLS 1.3 device identities" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="No paired smartphones stored yet." FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,8"
+                                   Visibility="{Binding TrustedDevices.Count, Converter={StaticResource NotNullToVis}, ConverterParameter=Invert}" />
+                        <ItemsControl ItemsSource="{Binding TrustedDevices}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource NexSubtleCardStyle}" Margin="0,0,0,8" Padding="11,9">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                    <Button Style="{StaticResource NexSecondaryButtonStyle}" Padding="8,3" MinHeight="26" Margin="0,0,5,0"
+                                                            Command="{Binding DataContext.DisconnectTrustedDeviceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}" Content="Disconnect" />
+                                                    <Button Style="{StaticResource NexDangerButtonStyle}" Padding="8,3" MinHeight="26"
+                                                            Command="{Binding DataContext.RevokeTrustedDeviceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}" Content="Revoke" />
+                                                </StackPanel>
+                                                <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource SuccessSubtleBrush}" Margin="0,0,9,0">
+                                                    <Path Data="{StaticResource IconDevices}" Stroke="{DynamicResource SuccessBrush}" StrokeThickness="1.7"
+                                                          Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding DeviceName}" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                                    <TextBlock Text="{Binding LastEndpoint, FallbackValue='USB / Trusted Certificate'}" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                            <TextBlock Margin="41,4,0,0" Text="{Binding CertificateFingerprint}" FontSize="9.5" FontFamily="Consolas"
+                                                       Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource NexCardStyle}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Style="{StaticResource NexIconTileStyle}" Width="34" Height="34">
+                                <Path Data="{StaticResource IconBoltSmall}" Stroke="{DynamicResource AccentSecondaryBrush}" StrokeThickness="1.8"
+                                      Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Remote Phone Actions" Style="{StaticResource NexSectionTitleStyle}" />
+                                <TextBlock Text="Control the device from your desk" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <WrapPanel Margin="0,0,0,12">
+                            <Button Style="{StaticResource NexPrimaryButtonStyle}" Margin="0,0,8,8" Command="{Binding RingPhoneCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconBell}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="1.9" Width="13" Height="13" Stretch="Uniform" />
+                                    <TextBlock Margin="6,0,0,0" Text="Ring Phone" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource NexSecondaryButtonStyle}" Margin="0,0,8,8" Command="{Binding StopRingingPhoneCommand}" Content="Stop Ringing" />
+                            <Button Style="{StaticResource NexSecondaryButtonStyle}" Margin="0,0,8,8" Command="{Binding TogglePhoneDndCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconMoon}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.7" Width="12" Height="12" Stretch="Uniform" />
+                                    <TextBlock Margin="6,0,0,0" Text="Toggle DND" />
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <TextBlock Text="OPEN WEB LINK ON PHONE" Style="{StaticResource NexMicroLabelStyle}" Margin="0,0,0,5" />
+                        <Grid Margin="0,0,0,11">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding UrlToOpen}" Tag="https://..." />
+                            <Button Grid.Column="1" Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding OpenUrlOnPhoneCommand}" Content="Open URL" />
+                        </Grid>
+
+                        <TextBlock Text="LAUNCH ANDROID APP (PACKAGE NAME)" Style="{StaticResource NexMicroLabelStyle}" Margin="0,0,0,5" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding LaunchPackageName}" Tag="com.spotify.music" />
+                            <Button Grid.Column="1" Style="{StaticResource NexSecondaryButtonStyle}" Command="{Binding LaunchAndroidAppCommand}" Content="Launch App" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- ==================== AUTOMATION ==================== -->
+            <Border Style="{StaticResource NexCardStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Border Style="{StaticResource NexIconTileStyle}" Width="34" Height="34">
+                            <Path Data="{StaticResource IconAutomation}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="1.8"
+                                  Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Automation Rules Engine" Style="{StaticResource NexSectionTitleStyle}" />
+                            <TextBlock Text="Automate cross-device workflows with explicit, user-controlled rules." FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource NexSubtleCardStyle}" Padding="10" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.4*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="0.7*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding NewRuleName}" Tag="Rule name" />
+                            <ComboBox Grid.Column="1" Margin="0,0,6,0" ItemsSource="{Binding TriggerKinds}" SelectedItem="{Binding NewRuleTrigger}" VerticalContentAlignment="Center" />
+                            <TextBox Grid.Column="2" Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding NewRuleTriggerParam}" Tag="Param" />
+                            <ComboBox Grid.Column="3" Margin="0,0,6,0" ItemsSource="{Binding ActionKinds}" SelectedItem="{Binding NewRuleAction}" VerticalContentAlignment="Center" />
+                            <TextBox Grid.Column="4" Style="{StaticResource NexTextBoxStyle}" Margin="0,0,6,0" Text="{Binding NewRuleActionParam}" Tag="Param" />
+                            <Button Grid.Column="5" Style="{StaticResource NexPrimaryButtonStyle}" Command="{Binding AddAutomationRuleCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconPlus}" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="2.2" Width="11" Height="11" Stretch="Uniform" />
+                                    <TextBlock Margin="5,0,0,0" Text="Add Rule" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding AutomationRules}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource NexSubtleCardStyle}" Margin="0,0,0,6" Padding="11,8">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource NexDangerButtonStyle}" Padding="8,2" MinHeight="26"
+                                                Command="{Binding DataContext.DeleteAutomationRuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" Content="Delete" />
+                                        <CheckBox IsChecked="{Binding IsEnabled}" VerticalAlignment="Center"
+                                                  Command="{Binding DataContext.ToggleAutomationRuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                  CommandParameter="{Binding}" Content="{Binding Name}" FontWeight="SemiBold" />
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
