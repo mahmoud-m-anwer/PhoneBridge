@@ -1,4 +1,10 @@
-# NEXLINK — Cross-Device Android-to-Windows Ecosystem
+# NEXLINK (PhoneBridge — Demo / In Progress)
+
+> **Status:** Active Demo — currently in active development.
+
+<p align="center">
+  <img src="docs/phonebridge-demo.jpg" alt="PhoneBridge Command Center Demo" width="760" />
+</p>
 
 **NEXLINK** is a native, local-first, cryptographically authenticated connectivity ecosystem bridging **Android smartphones (Android 7.0 – Android 15+)** and **Windows 10/11 PCs**.
 
